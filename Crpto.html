@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crypto Price Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="nav-title">💰 Crypto Price Tracker</h1>
+            <div class="nav-controls">
+                <input type="text" id="searchInput" placeholder="Search coins..." class="search-input">
+                <button id="autoRefreshToggle" class="btn-icon" title="Auto-refresh enabled">⏸️</button>
+                <button id="themeToggle" class="btn-icon" title="Toggle theme">🌙</button>
+                <span id="lastUpdated" class="last-updated">Never</span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="controls-bar">
+            <div class="sort-controls">
+                <label>Sort by:</label>
+                <select id="sortBy" class="sort-select">
+                    <option value="market_cap">Market Cap</option>
+                    <option value="price">Price</option>
+                    <option value="change">24h Change</option>
+                </select>
+                <button id="sortOrder" class="btn-sort" data-order="desc">↓</button>
+            </div>
+            <button id="favoritesToggle" class="btn-favorites">⭐ Favorites (<span id="favCount">0</span>)</button>
+        </div>
+
+        <div id="favoritesSection" class="favorites-section hidden">
+            <h2>⭐ Favorite Coins</h2>
+            <div id="favoritesList" class="crypto-grid"></div>
+        </div>
+
+        <div id="allCoinsSection">
+            <h2>Top Cryptocurrencies</h2>
+            <div id="cryptoList" class="crypto-grid"></div>
+        </div>
+
+        <div id="loadingSpinner" class="loading-spinner hidden">
+            <div class="spinner"></div>
+        </div>
+
+        <div id="errorMessage" class="error-message hidden"></div>
+    </main>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
